@@ -1,3 +1,5 @@
 {
     "python.defaultInterpreterPath": "/home/erik/Coding/Advent-of-Code/.venv/bin/python"
+    "chat.disableAIFeatures": true
+
 }
