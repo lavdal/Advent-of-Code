@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Generator
 
 
@@ -26,8 +28,25 @@ class Point:
             raise TypeError("y must be an integer")
         self._y = value
 
+    def get_distance(self, other: Point | tuple[int, int]) -> int:
+        if not isinstance(other, Point):
+            other = Point(other)
+
+        return abs(self.x - other.x) + abs(self.y - other.y)
+
     def __str__(self) -> str:
         return f"Point(x:{self.x}|y:{self.y})"
+
+    def __repr__(self):
+        return f"Point(x:{self.x}|y:{self.y})"
+
+    def __gt__(self, other: Point) -> bool:
+        if self.x == other.y:
+            return self.y > other.y
+        return self.x > other.x
+
+    def __eq__(self, other: Point) -> bool:
+        return self.x == other.x and self.y == other.y
 
 
 class Grid:
@@ -77,8 +96,6 @@ class Grid:
             if self.is_point_equal(point, value):
                 results.append(point)
         return results if len(results) > 0 else None
-            
-
 
     def is_point_equal(self, point: Point, value: str | int) -> bool:
         return self._array[point.y][point.x] == value
@@ -144,6 +161,6 @@ class Grid:
             for idx, _ in enumerate(row):
                 yield Point(idx, idy)
 
-    def print_grid(self) -> None:
+    def print_grid(self, replace=("", "")) -> None:
         for row in self.array:
-            print("".join(row))
+            print("".join(row).replace(replace[0], replace[1]))
