@@ -71,6 +71,15 @@ class Grid:
                     return Point(x, y)
             return None
 
+    def find_all(self, value: str | int) -> list[Point] | None:
+        results = []
+        for point in self.iter_grid():
+            if self.is_point_equal(point, value):
+                results.append(point)
+        return results if len(results) > 0 else None
+            
+
+
     def is_point_equal(self, point: Point, value: str | int) -> bool:
         return self._array[point.y][point.x] == value
 
